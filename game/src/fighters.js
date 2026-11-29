@@ -1,0 +1,85 @@
+// Ember Clash v2 — the three fighters. Each one is an original character with a
+// distinct silhouette, colour, walk speed, jump and a full move table. A move's
+// numbers are its identity: startup / active / recovery frames, reach in pixels,
+// height (high must be blocked standing, low must be blocked crouching), damage,
+// hitstun and knockback. The engine reads only this table, so balancing a fighter
+// means editing numbers here, never engine code.
+export const FIGHTERS = [
+  {
+    id: 'kira',
+    name: 'KIRA',
+    title: 'the Ember Fox',
+    colour: '#ff7a2e',
+    dark: '#b34a12',
+    accent: '#ffd23e',
+    height: 132,
+    walkSpeed: 270,
+    jumpVelocity: 900,
+    weight: 1.0,
+    blurb: 'Balanced duelist. Quick paws, a lantern fireball, and a blazing super.',
+    projectile: { name: 'Lantern Flame', speed: 520, damage: 9, colour: '#ff9a3d', size: 16 },
+    moves: {
+      light:   { name: 'Paw Jab',     startup: 5,  active: 3, recovery: 7,  reach: 78,  height: 'mid',  damage: 5,  hitstun: 13, blockstun: 8,  knockback: 60,  meter: 6 },
+      medium:  { name: 'Ember Cross', startup: 9,  active: 4, recovery: 12, reach: 98,  height: 'mid',  damage: 8,  hitstun: 17, blockstun: 11, knockback: 130, meter: 9 },
+      heavy:   { name: 'Fox Overhead',startup: 15, active: 5, recovery: 20, reach: 104, height: 'high', damage: 13, hitstun: 22, blockstun: 14, knockback: 240, meter: 13 },
+      sweep:   { name: 'Tail Sweep',  startup: 11, active: 4, recovery: 18, reach: 108, height: 'low',  damage: 8,  hitstun: 18, blockstun: 11, knockback: 150, meter: 9, knockdown: true },
+      launcher:{ name: 'Rising Fang', startup: 12, active: 5, recovery: 22, reach: 84,  height: 'mid',  damage: 11, hitstun: 20, blockstun: 13, knockback: 90,  meter: 12, launch: 720 },
+      airLight:{ name: 'Diving Paw',  startup: 6,  active: 6, recovery: 6,  reach: 82,  height: 'mid',  damage: 7,  hitstun: 15, blockstun: 10, knockback: 110, meter: 8 },
+      special: { name: 'Lantern Flame',startup: 14, active: 2, recovery: 22, reach: 0,   height: 'mid',  damage: 0,  hitstun: 0,  blockstun: 0,  knockback: 0,   meter: 4 },
+      super:   { name: 'Nine-Tail Blaze', startup: 10, active: 14, recovery: 30, reach: 150, height: 'mid', damage: 26, hitstun: 30, blockstun: 20, knockback: 420, meter: 0 },
+    },
+  },
+  {
+    id: 'bram',
+    name: 'BRAM',
+    title: 'the Stone Badger',
+    colour: '#8a7d6b',
+    dark: '#4c4238',
+    accent: '#d8c9a3',
+    height: 138,
+    walkSpeed: 205,
+    jumpVelocity: 800,
+    weight: 1.35,
+    blurb: 'Slow mountain of muscle. Every hit hurts; his boulder toss controls space.',
+    projectile: { name: 'Boulder Toss', speed: 380, damage: 12, colour: '#a89a80', size: 20 },
+    moves: {
+      light:   { name: 'Stone Jab',   startup: 7,  active: 3, recovery: 10, reach: 82,  height: 'mid',  damage: 7,  hitstun: 14, blockstun: 9,  knockback: 90,  meter: 6 },
+      medium:  { name: 'Badger Hook', startup: 12, active: 4, recovery: 15, reach: 102, height: 'mid',  damage: 11, hitstun: 19, blockstun: 12, knockback: 190, meter: 10 },
+      heavy:   { name: 'Quake Slam',  startup: 19, active: 6, recovery: 26, reach: 110, height: 'high', damage: 18, hitstun: 26, blockstun: 16, knockback: 330, meter: 15 },
+      sweep:   { name: 'Root Trip',   startup: 13, active: 5, recovery: 21, reach: 112, height: 'low',  damage: 10, hitstun: 19, blockstun: 12, knockback: 180, meter: 10, knockdown: true },
+      launcher:{ name: 'Mountain Rise',startup: 15, active: 6, recovery: 26, reach: 88,  height: 'mid',  damage: 14, hitstun: 22, blockstun: 14, knockback: 120, meter: 13, launch: 680 },
+      airLight:{ name: 'Falling Boulder',startup: 8, active: 7, recovery: 8,  reach: 86,  height: 'mid',  damage: 9,  hitstun: 16, blockstun: 11, knockback: 160, meter: 8 },
+      special: { name: 'Boulder Toss',startup: 18, active: 2, recovery: 26, reach: 0,   height: 'mid',  damage: 0,  hitstun: 0,  blockstun: 0,  knockback: 0,   meter: 4 },
+      super:   { name: 'Avalanche Rush',startup: 12, active: 18, recovery: 34, reach: 165, height: 'mid', damage: 32, hitstun: 32, blockstun: 22, knockback: 520, meter: 0 },
+    },
+  },
+  {
+    id: 'sable',
+    name: 'SABLE',
+    title: 'the Gale Heron',
+    colour: '#4fa8e8',
+    dark: '#1f5d8f',
+    accent: '#cfeeff',
+    height: 140,
+    walkSpeed: 320,
+    jumpVelocity: 940,
+    weight: 0.85,
+    blurb: 'Fastest wings in the valley. Double jump, feather fans, and a storm super.',
+    projectile: { name: 'Feather Fan', speed: 640, damage: 7, colour: '#9fd8ff', size: 13 },
+    doubleJump: true,
+    moves: {
+      light:   { name: 'Beak Peck',   startup: 4,  active: 3, recovery: 6,  reach: 80,  height: 'mid',  damage: 4,  hitstun: 12, blockstun: 8,  knockback: 50,  meter: 6 },
+      medium:  { name: 'Wing Slash',  startup: 8,  active: 4, recovery: 11, reach: 104, height: 'mid',  damage: 7,  hitstun: 16, blockstun: 11, knockback: 120, meter: 9 },
+      heavy:   { name: 'Heron Dive',  startup: 14, active: 5, recovery: 19, reach: 108, height: 'high', damage: 11, hitstun: 21, blockstun: 14, knockback: 220, meter: 12 },
+      sweep:   { name: 'Low Gust',    startup: 10, active: 4, recovery: 17, reach: 112, height: 'low',  damage: 7,  hitstun: 17, blockstun: 11, knockback: 140, meter: 9, knockdown: true },
+      launcher:{ name: 'Sky Lift',    startup: 11, active: 5, recovery: 21, reach: 86,  height: 'mid',  damage: 10, hitstun: 20, blockstun: 13, knockback: 80,  meter: 12, launch: 780 },
+      airLight:{ name: 'Talon Kick',  startup: 5,  active: 6, recovery: 5,  reach: 84,  height: 'mid',  damage: 6,  hitstun: 14, blockstun: 10, knockback: 100, meter: 8 },
+      special: { name: 'Feather Fan', startup: 12, active: 2, recovery: 20, reach: 0,   height: 'mid',  damage: 0,  hitstun: 0,  blockstun: 0,  knockback: 0,   meter: 4 },
+      super:   { name: 'Storm Cyclone',startup: 9,  active: 16, recovery: 28, reach: 145, height: 'mid', damage: 24, hitstun: 30, blockstun: 20, knockback: 400, meter: 0 },
+    },
+  },
+];
+
+export function fighterById(id) {
+  return FIGHTERS.find((f) => f.id === id) || FIGHTERS[0];
+}
